@@ -18,6 +18,10 @@
     "node": ">=22.19.0"
   },
   "packageManager": "npm@11.16.0",
+  "allowScripts": {
+    "@modelcontextprotocol/inspector": false,
+    "fsevents": false
+  },
   "bin": {
     "mcp-rpg-tools": "./dist/index.js"
   },
@@ -34,7 +38,7 @@
     "test:live": "vitest run --project live",
     "test:mutation": "python scripts/mutation-matrix.py",
     "start": "node dist/index.js",
-    "inspector": "npx @modelcontextprotocol/inspector node dist/index.js"
+    "inspector": "node ./node_modules/@modelcontextprotocol/inspector/clients/launcher/build/index.js node dist/index.js"
   },
   "dependencies": {
     "@modelcontextprotocol/server": "^2.4.0",

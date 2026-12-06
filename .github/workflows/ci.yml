@@ -41,7 +41,7 @@ jobs:
           npm --version
 
       - name: Install dependencies (clean install)
-        run: npm ci
+        run: npm ci --strict-allow-scripts
 
       - name: Run TypeScript typecheck
         run: npm run typecheck
@@ -51,6 +51,17 @@ jobs:
 
       - name: Build TypeScript
         run: npm run build
+
+      - name: Discover toy tools with installed Inspector
+        shell: pwsh
+        run: |
+          $listing = & node ./node_modules/@modelcontextprotocol/inspector/clients/launcher/build/index.js --cli --transport stdio -e GAME_SYSTEM=toy --method tools/list --format json -- node dist/index.js
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $names = ($listing -join "`n" | ConvertFrom-Json -ErrorAction Stop).result.tools.name
+          foreach ($name in 'toy_search_widget', 'toy_get_widget_details') {
+            if ($names -notcontains $name) { throw "Inspector did not discover $name" }
+          }
+          Write-Output "Discovered tools: $($names -join ', ')"
 
       - name: Run unit and integration tests (network isolated)
         run: npm test

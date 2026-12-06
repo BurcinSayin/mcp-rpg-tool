@@ -176,6 +176,26 @@ npm ci
 npm run build
 ```
 
+The checkout's `allowScripts` policy in `package.json` denies both dependency
+install hooks flagged in the lockfile:
+
+- `@modelcontextprotocol/inspector@2.13.0`: `scripts/install-clients.mjs` installs
+  client dependencies in a source checkout, but exits early under `node_modules`.
+  The published package ships built clients. `npm run inspector` uses the
+  packaged launcher directly because npm skips bin links for denied packages.
+- `fsevents@2.3.3`: this optional macOS dependency is flagged `hasInstallScript`;
+  its [registry metadata](https://registry.npmjs.org/fsevents/2.3.3) lists
+  `node-gyp rebuild`. The [published tarball](https://unpkg.com/fsevents@2.3.3/?meta)
+  has neither `binding.gyp` nor an explicit install script in its manifest;
+  `fsevents.js` loads the shipped `fsevents.node` directly. No native rebuild
+  is needed.
+
+`unrs-resolver@1.13.0` has no install hook, and `esbuild` is an optional peer
+with no locked installation, so neither needs an entry. CI uses
+`npm ci --strict-allow-scripts` to reject unreviewed hooks. When upgrading
+dependencies, review each exact hook before changing the policy; do not approve
+pending scripts in bulk. This policy does not set the policy for consumer installs.
+
 Point a development MCP client at `node` with the absolute path to
 `dist/index.js` as its argument; use the same environment settings above.
 
