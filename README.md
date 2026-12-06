@@ -20,7 +20,7 @@ Pathfinder 2e requires a network connection — see its
 The public npm package is
 **[`@orinnadiak/mcp-rpg-tools`](https://www.npmjs.com/package/@orinnadiak/mcp-rpg-tools)**.
 The current release is **beta, not a production release**. The following pinned
-configurations use the published **0.1.0-beta.1**.
+configurations use **0.1.0-beta.4**.
 Consumers do not need to clone this repository or install a TypeScript compiler.
 
 ### Linux
@@ -30,7 +30,7 @@ Consumers do not need to clone this repository or install a TypeScript compiler.
   "mcpServers": {
     "rpg-tools": {
       "command": "npx",
-      "args": ["--yes", "@orinnadiak/mcp-rpg-tools@0.1.0-beta.1"]
+      "args": ["--yes", "@orinnadiak/mcp-rpg-tools@0.1.0-beta.4"]
     }
   }
 }
@@ -45,7 +45,7 @@ For clients that cannot launch npm's `.cmd` shim directly, use a command shell:
   "mcpServers": {
     "rpg-tools": {
       "command": "cmd",
-      "args": ["/d", "/s", "/c", "npx --yes @orinnadiak/mcp-rpg-tools@0.1.0-beta.1"]
+      "args": ["/d", "/s", "/c", "npx --yes @orinnadiak/mcp-rpg-tools@0.1.0-beta.4"]
     }
   }
 }
@@ -54,7 +54,7 @@ For clients that cannot launch npm's `.cmd` shim directly, use a command shell:
 Alternatively, install the executable globally:
 
 ```sh
-npm install --global @orinnadiak/mcp-rpg-tools@0.1.0-beta.1
+npm install --global @orinnadiak/mcp-rpg-tools@0.1.0-beta.4
 mcp-rpg-tools
 ```
 
@@ -71,7 +71,7 @@ is available; explicitly select a version or `beta` rather than relying on `late
 ### Release verification, ownership, and automation
 
 The [source repository](https://github.com/BurcinSayin/mcp-rpg-tool) is public.
-The [beta release](https://github.com/BurcinSayin/mcp-rpg-tool/releases/tag/v0.1.0-beta.1)
+The [beta release](https://github.com/BurcinSayin/mcp-rpg-tool/releases/tag/v0.1.0-beta.4)
 includes the package tarball and its SHA-256 checksum; public downloads do not
 require GitHub authentication.
 Releases are automated via GitHub Actions when an annotated semantic-version tag
