@@ -1,6 +1,7 @@
 import js from '@eslint/js';
 import tseslint from 'typescript-eslint';
-import importPlugin from 'eslint-plugin-import';
+import importX from 'eslint-plugin-import-x';
+import { createTypeScriptImportResolver } from 'eslint-import-resolver-typescript';
 
 export default tseslint.config(
   { ignores: ['dist/**', 'node_modules/**', '.omc/**'] },
@@ -10,9 +11,9 @@ export default tseslint.config(
 
   {
     files: ['src/**/*.ts', 'test/**/*.ts'],
-    plugins: { import: importPlugin },
+    plugins: { 'import-x': importX },
     settings: {
-      'import/resolver': { typescript: { alwaysTryTypes: true } },
+      'import-x/resolver-next': [createTypeScriptImportResolver({ alwaysTryTypes: true })],
     },
   },
 
@@ -79,9 +80,8 @@ export default tseslint.config(
   // ---------------------------------------------------------------------------
   {
     files: ['src/**/*.ts'],
-    plugins: { import: importPlugin },
     rules: {
-      'import/no-restricted-paths': [
+      'import-x/no-restricted-paths': [
         'error',
         {
           zones: [
