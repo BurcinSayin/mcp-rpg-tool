@@ -68,7 +68,7 @@ Focused example: `npx vitest run --project unit test/unit/cache.test.ts`. Direct
 - `src/http.ts`, `src/cache.ts`, `src/pagination.ts`, `src/constants.ts`: runtime policies and bounded state.
 - `package.json`, `package-lock.json`: commands, runtime requirements, dependencies, executable, packed-file allowlist.
 - `tsconfig.json`, `tsconfig.test.json`: production emit and source/test no-emit checking; preserve the test config's `rootDir` and `exclude` overrides.
-- `eslint.config.js`, `vitest.workspace.ts`: enforced boundaries and test-project configuration.
+- `eslint.config.js`, `vitest.config.ts`: enforced boundaries and test-project configuration.
 - `README.md`, `docs/providers/pf2e.md`: client setup, configuration, Remaster policy, content notices.
 - `docs/acceptance-scenarios.md`, `docs/release-runbook.md`: routing acceptance and release operations.
 - `scripts/release.mjs`, `scripts/release.d.mts`: release implementation and declarations used by TypeScript tests.
@@ -83,7 +83,7 @@ Configuration is environment-based and fixed at startup: `GAME_SYSTEM=pf2e` (def
 
 ## Testing & QA
 
-Vitest defines four Node projects in `vitest.workspace.ts`:
+Vitest defines four Node projects in `vitest.config.ts`:
 
 - **unit**: imports source; use representative inline fixtures and injected fetch/clock/sleep. `test/setup/no-network.ts` blocks unstubbed Undici connections and checks unused interceptors. This guard does not cover spawned children.
 - **integration**: launches compiled `dist/index.js` over real JSON-RPC/stdio via `test/integration/stdio-client.ts`. Close every spawned server in `finally`.

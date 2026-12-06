@@ -12,7 +12,7 @@ Releases are automated via GitHub Actions workflows and orchestrated by [`script
 - **Release (`.github/workflows/release.yml`)**: Triggered strictly by maintainer-pushed tags matching `v*.*.*` (e.g. `v0.1.0-beta.1`, `v0.2.0-next.0`). Validates that the tag, `package.json` version, and MCP server version match; verifies that the tag commit exists in the history of the default branch (`main`); packs once and tests the tarball outside the checkout; verifies npm checksums; publishes to npm using OIDC trusted publishing; and creates a matching GitHub Release with assets, SHA-256 checksums, and version-pinned configuration instructions.
 - **Concurrency**: Release publishing is serialized with `concurrency: group: release-publish` and `cancel-in-progress: false` to prevent race conditions or duplicate publishing.
 
-Runtime and development tooling require Node **22.19.0 or newer**; Node **24** is recommended for local release work. The supported Node lines are **22** (22.19.0+) and **24**. Node 20 is no longer supported: MCP Inspector 2.3 and its nested undici 8 require the new floor. Use the pinned npm **11.16.0** (`npm install --global npm@11.16.0`) with the committed lockfile for reproducible installs.
+Runtime and development tooling require Node **22.19.0 or newer**; Node **24** is recommended for local release work. The supported Node lines are **22** (22.19.0+) and **24**. Node 20 is no longer supported: MCP Inspector and its nested undici 8 require the new floor. Use the pinned npm **11.16.0** (`npm install --global npm@11.16.0`) with the committed lockfile for reproducible installs.
 
 ### GitHub Actions Runtime
 
